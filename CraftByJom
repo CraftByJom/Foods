@@ -1,0 +1,331 @@
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  ShoppingBag,
+  ChefHat,
+  Send,
+  Plus,
+  Check,
+} from "lucide-react";
+
+const menu = [
+  {
+    category: "المحاشي",
+    items: [
+      "ورق عنب",
+      "محشي كوسة",
+      "محشي باذنجان",
+      "محشي فلفل",
+      "محشي كرنب",
+    ],
+  },
+  {
+    category: "الفراخ والمشاوي",
+    items: [
+      "فرخة متبلة",
+      "فراخ مشوية",
+      "رز أصفر بشاورما فراخ",
+    ],
+  },
+  {
+    category: "اللحوم",
+    items: [
+      "بامية باللحمة",
+      "كفتة بالصلصة",
+      "لحمة ريستو",
+      "اللحمة الباردة",
+      "الحواوشي",
+      "الكبدة الإسكندراني",
+    ],
+  },
+  {
+    category: "السمك",
+    items: [
+      "سمك بكل أنواعه",
+      "رنجة",
+      "فسيخ",
+    ],
+  },
+  {
+    category: "الأكلات المصرية",
+    items: [
+      "كشري",
+      "ملوخية",
+      "بيسارا",
+      "عدس",
+      "سبانخ",
+      "قرنبيط",
+      "رز بسمتي",
+      "رز",
+      "بمبار",
+    ],
+  },
+  {
+    category: "الجلاش والمخبوزات",
+    items: [
+      "جلاش باللحمة",
+      "جلاش حلو",
+      "مكرونة بشاميل",
+    ],
+  },
+  {
+    category: "الحلويات",
+    items: [
+      "رز بلبن",
+      "كحك",
+      "بسكوت",
+      "بيتيفور",
+    ],
+  },
+  {
+    category: "الحمام",
+    items: [
+      "حمام محشي رز",
+      "حمام محشي فريك",
+      "الحمام الكداب",
+    ],
+  },
+  {
+    category: "التجهيزات",
+    items: [
+      "تجهيزات بسلة وجزر",
+      "كوسة",
+    ],
+  },
+  {
+    category: "المخللات",
+    items: [
+      "مخلل بكل الأنواع",
+    ],
+  },
+];
+
+const imageMap = {
+  "ورق عنب":
+    "https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=1200&auto=format&fit=crop",
+  "محشي كوسة":
+    "https://images.unsplash.com/photo-1604908176997-431221f9d0d8?q=80&w=1200&auto=format&fit=crop",
+  "محشي باذنجان":
+    "https://images.unsplash.com/photo-1604908177522-402f91f5c8cf?q=80&w=1200&auto=format&fit=crop",
+  "محشي فلفل":
+    "https://images.unsplash.com/photo-1601315488950-3b5047998b38?q=80&w=1200&auto=format&fit=crop",
+  "محشي كرنب":
+    "https://images.unsplash.com/photo-1611270634834-f95d8b0d7a2b?q=80&w=1200&auto=format&fit=crop",
+};
+
+const defaultImage =
+  "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop";
+
+export default function LuxuryArabicRestaurant() {
+  const [cart, setCart] = useState([]);
+
+  const addToCart = (item) => {
+    if (!cart.includes(item)) {
+      setCart([...cart, item]);
+    }
+  };
+
+  const whatsappSingle = (item) => {
+    const text = `أهلاً، حابب أطلب ${item}`;
+    window.open(
+      `https://wa.me/201228841429?text=${encodeURIComponent(text)}`,
+      "_blank"
+    );
+  };
+
+  const whatsappAll = () => {
+    const text = `أهلاً، حابب أطلب:\n\n${cart.join("\n")}`;
+    window.open(
+      `https://wa.me/201228841429?text=${encodeURIComponent(text)}`,
+      "_blank"
+    );
+  };
+
+  return (
+    <div className="bg-[#f7f2ec] text-[#4b342d] overflow-hidden">
+      {/* HERO */}
+      <section className="relative min-h-screen flex items-center justify-center px-6 lg:px-20">
+        {/* Background */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#f5ebe0] via-[#fffaf5] to-[#ead7c8]" />
+
+        {/* Floating elements */}
+        <motion.div
+          animate={{ y: [0, -15, 0] }}
+          transition={{ repeat: Infinity, duration: 6 }}
+          className="absolute top-20 left-10 w-28 h-28 rounded-full bg-[#d8b9a3]/30 blur-3xl"
+        />
+
+        <motion.div
+          animate={{ y: [0, 20, 0] }}
+          transition={{ repeat: Infinity, duration: 8 }}
+          className="absolute bottom-20 right-10 w-44 h-44 rounded-full bg-[#b7745b]/20 blur-3xl"
+        />
+
+        <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center w-full max-w-7xl">
+          {/* TEXT */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 1 }}
+            className="text-center lg:text-right"
+          >
+            <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-white/70 shadow-md mb-6 backdrop-blur">
+              <ChefHat size={18} />
+              <span className="text-sm">Luxury Homemade Experience</span>
+            </div>
+
+            <h1 className="text-5xl md:text-7xl font-black leading-tight mb-6">
+              أكلات
+              <span className="block text-[#b7745b]">أمولة</span>
+            </h1>
+
+            <p className="text-lg text-[#7a5b52] mb-10 max-w-xl leading-loose">
+              تجربة أكل عربية راقية بطابع منزلي فاخر ولمسة أنثوية دافئة.
+            </p>
+
+            <a
+              href="#menu"
+              className="inline-flex items-center gap-3 bg-[#b7745b] hover:bg-[#9f624b] transition-all duration-300 text-white px-8 py-4 rounded-full shadow-xl"
+            >
+              <ShoppingBag size={18} />
+              استكشف المنيو
+            </a>
+          </motion.div>
+
+          {/* IMAGE */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1 }}
+            className="relative"
+          >
+            <div className="absolute inset-0 bg-[#b7745b]/20 blur-3xl rounded-full scale-90" />
+
+            <img
+              src="YOUR_IMAGE_HERE.png"
+              alt="Owner"
+              className="relative z-10 w-full max-h-[800px] object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.18)]"
+            />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* MENU */}
+      <section
+        id="menu"
+        className="px-6 lg:px-20 py-24 max-w-7xl mx-auto"
+      >
+        <div className="text-center mb-20">
+          <h2 className="text-5xl font-black mb-4">
+            المنيو
+          </h2>
+
+          <div className="w-28 h-1 bg-[#b7745b] mx-auto rounded-full" />
+        </div>
+
+        {menu.map((section, i) => (
+          <div key={i} className="mb-24">
+            <h3 className="text-3xl font-bold mb-10 text-[#9f624b]">
+              {section.category}
+            </h3>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+              {section.items.map((item, idx) => (
+                <motion.div
+                  key={idx}
+                  whileHover={{
+                    y: -10,
+                    rotateX: 2,
+                    rotateY: 2,
+                  }}
+                  transition={{ duration: 0.35 }}
+                  className="group relative bg-white/70 backdrop-blur rounded-[35px] overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.06)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.12)] transition-all duration-500"
+                >
+                  {/* IMAGE */}
+                  <div className="overflow-hidden h-72">
+                    <img
+                      src={imageMap[item] || defaultImage}
+                      alt={item}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                    />
+                  </div>
+
+                  {/* CONTENT */}
+                  <div className="p-6">
+                    <div className="flex items-center justify-between mb-5">
+                      <h4 className="text-xl font-bold">
+                        {item}
+                      </h4>
+
+                      {cart.includes(item) ? (
+                        <div className="w-10 h-10 rounded-full bg-[#b7745b] text-white flex items-center justify-center">
+                          <Check size={18} />
+                        </div>
+                      ) : (
+                        <button
+                          onClick={() => addToCart(item)}
+                          className="w-10 h-10 rounded-full bg-[#f5ebe0] hover:bg-[#ead7c8] transition flex items-center justify-center"
+                        >
+                          <Plus size={18} />
+                        </button>
+                      )}
+                    </div>
+
+                    <button
+                      onClick={() => whatsappSingle(item)}
+                      className="w-full bg-[#b7745b] hover:bg-[#9f624b] text-white py-4 rounded-2xl transition-all duration-300 shadow-lg"
+                    >
+                      اطلب عبر واتساب
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* ORDER SECTION */}
+      <section className="px-6 lg:px-20 pb-24">
+        <div className="max-w-4xl mx-auto bg-white/70 backdrop-blur rounded-[40px] p-10 shadow-[0_15px_50px_rgba(0,0,0,0.07)]">
+          <div className="text-center mb-10">
+            <h2 className="text-4xl font-black mb-4">
+              طلبك
+            </h2>
+
+            <p className="text-[#7a5b52]">
+              اختر الأكلات المفضلة ثم أرسل الطلب مباشرة.
+            </p>
+          </div>
+
+          {cart.length === 0 ? (
+            <div className="text-center py-10 text-[#8c7268]">
+              لم يتم اختيار أي أكلات بعد
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-4 justify-center mb-10">
+              {cart.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="px-5 py-3 rounded-full bg-[#f5ebe0] text-[#5f443c]"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="text-center">
+            <button
+              onClick={whatsappAll}
+              className="inline-flex items-center gap-3 bg-[#b7745b] hover:bg-[#9f624b] text-white px-10 py-5 rounded-full shadow-xl transition-all duration-300"
+            >
+              <Send size={20} />
+              إرسال الطلب عبر واتساب
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
